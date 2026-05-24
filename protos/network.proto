@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package network;
+
+service NetworkMonitor {
+    rpc GetLinkStates(Empty) returns (LinkStatesResponse);
+    rpc SetLinkWeight(SetLinkWeightRequest) returns (SetLinkWeightResponse);
+    rpc GetAverageDelay(Empty) returns (AverageDelayResponse);
+    rpc GetNetworkStats(Empty) returns (NetworkStatsResponse);
+}
+
+message Empty {}
+
+message LinkState {
+    string src = 1;
+    string dst = 2;
+    float bandwidth = 3;
+    float delay = 4;
+    float utilization = 5;
+    float packet_loss = 6;
+    int32 weight = 7;
+}
+
+message LinkStatesResponse {
+    repeated LinkState link_states = 1;
+    bool success = 2;
+    string message = 3;
+}
+
+message SetLinkWeightRequest {
+    string src = 1;
+    string dst = 2;
+    int32 weight = 3;
+}
+
+message SetLinkWeightResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message AverageDelayResponse {
+    float average_delay = 1;
+    bool success = 2;
+    string message = 3;
+}
+
+message NetworkStatsResponse {
+    int32 num_switches = 1;
+    int32 num_hosts = 2;
+    int32 num_links = 3;
+    float total_bandwidth = 4;
+    float average_utilization = 5;
+    repeated LinkState link_states = 6;
+    bool success = 7;
+    string message = 8;
+}
